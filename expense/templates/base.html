@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Splitify{% endblock %}</title>
+    <!-- Global Styles (common across all pages) -->
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <!-- Page-Specific Styles -->
+    {% block styles %}
+    {% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            
+        </div>
+        <div class="navbar-center">
+            <a href="{% url 'home' %}" class="navbar-brand">Splitify</a>
+        </div>
+        <div class="navbar-right">
+            {% if request.session.username %}
+                <span>Welcome, {{ request.session.username }}</span>
+                <a href="{% url 'user-logout' %}" class="btn">Logout</a>
+            {% else %}
+                <a href="{% url 'user-login' %}" class="btn">Login</a>
+                <a href="{% url 'user-register' %}" class="btn">Register</a>
+            {% endif %}
+            <button class="btn mode-switch" id="modeSwitch">Switch Mode</button>
+        </div>
+    </nav>
+
+    <!-- Main Content Layout -->
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <a href="{% url 'create-group' %}" class="btn create-group">+ Create Group</a>
+            <br><br>
+            {% block sidebar %}
+            {% endblock %}
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            {% block content %}
+            {% endblock %}
+        </main>
+    </div>
+
+    <script>
+        document.getElementById('modeSwitch').addEventListener('click', function () {
+            document.body.classList.toggle('dark-mode');
+        });
+    </script>
+</body>
+</html>

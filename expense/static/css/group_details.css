@@ -1,0 +1,59 @@
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+.sidebar-link {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.sidebar-link:hover {
+    text-decoration: underline;
+}
+
+.list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#delete-group {
+    margin-top: 10px;
+    float: right;
+}
+
+.modal-content {
+    border-radius: 10px;
+}
+
+.modal-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+    font-weight: bold;
+}
+
+.btn-close {
+    outline: none;
+}
+
+.form-label {
+    font-weight: bold;
+}
+
+.form-control {
+    border-radius: 5px;
+}
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.checkbox-item {
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
